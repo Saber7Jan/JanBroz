@@ -1,3 +1,23 @@
+/* Social media icons in navbar */
+.navbar-social {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  margin-left: 2.5rem;
+  pointer-events: auto;
+}
+.navbar-social a {
+  color: #fff;
+  opacity: 0.65;
+  font-size: 1.18rem;
+  transition: color 0.18s, opacity 0.18s;
+  display: flex;
+  align-items: center;
+}
+.navbar-social a:hover {
+  color: #ffb347;
+  opacity: 1;
+}
 
 .navbar {
   position: fixed;
@@ -32,7 +52,8 @@
   background: rgba(0,0,0,0.25);
   transition: background 0.2s, color 0.2s;
 }
-.navbar a:hover {
+.navbar a:hover,
+.navbar a.active {
   background: #ffb347;
   color: #222;
 }

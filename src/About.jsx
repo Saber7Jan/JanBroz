@@ -2,8 +2,18 @@ import React from 'react';
 import './About.css';
 
 
+
 const About = () => (
-  <section className="about-hero">
+  <section
+    className="about-hero"
+    id="story"
+    style={{
+      backgroundImage: "url('/myStoryBgd.jpg')",
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundRepeat: 'no-repeat',
+    }}
+  >
     <div className="about-overlay">
       <div className="about-content">
         <h2>Our Story – JanBroz</h2>
