@@ -60,6 +60,16 @@ Published to GitHub Pages from the `gh-pages` branch:
 
 Every push to `main` runs the **Deploy to GitHub Pages** workflow (`.github/workflows/deploy.yml`), which builds `dist/` and publishes it to the `gh-pages` branch.
 
+### Manual deploy
+
+If Actions is unavailable (for example, a GitHub billing lock), publish straight from your machine:
+
+```sh
+npm run deploy
+```
+
+This builds `dist/` and force-pushes it to the `gh-pages` branch that Pages serves.
+
 ---
 
 Generated with [Vite](https://vitejs.dev/) and customised for the JanBroz artist profile.
