@@ -50,7 +50,7 @@ export const HIGHLIGHTS = [
     date: 'July 2018',
     description:
       'Represented Pakistan in the global talent showcase, fusing traditional and modern dance styles.',
-    poster: '/posters/jubilee_2018.jpg',
+    poster: 'posters/jubilee_2018.jpg',
     aspect: '3 / 2',
     position: '50% 38%',
     url: 'https://the.ismaili/pk/en/news/sabir-shakir-pakistan',
@@ -61,7 +61,7 @@ export const HIGHLIGHTS = [
     event: 'Toastmasters Event — Bahria University, Islamabad',
     date: 'March 2023',
     description: 'Special performance for a public speaking and leadership forum.',
-    poster: '/posters/toastmasters.jpg',
+    poster: 'posters/toastmasters.jpg',
     aspect: '9 / 16',
     position: '50% 50%',
     url: 'https://www.instagram.com/reel/CzDYMYZsyhM/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
@@ -72,7 +72,7 @@ export const HIGHLIGHTS = [
     event: 'Pak–China Cultural Event — COMSATS University, Islamabad',
     date: 'April 2023',
     description: 'Performed in collaboration with the China Study Center.',
-    poster: '/posters/pak_china.jpg',
+    poster: 'posters/pak_china.jpg',
     aspect: '4 / 3',
     position: '50% 50%',
     url: 'https://www.instagram.com/reel/C1m0-ybKT4s/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
@@ -84,7 +84,7 @@ export const HIGHLIGHTS = [
     date: 'May 2023',
     description:
       'Feature performance of our fusion choreography at a major tech & arts festival.',
-    poster: '/posters/nascon_23.jpg',
+    poster: 'posters/nascon_23.jpg',
     aspect: '4 / 3',
     position: '50% 50%',
     url: 'https://www.instagram.com/reel/CrQKHZotv_b/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
@@ -96,7 +96,7 @@ export const HIGHLIGHTS = [
     date: 'May 2024',
     description:
       'Selected as cover-dance finalists for the prestigious Korean Embassy–hosted talent competition.',
-    poster: '/posters/kpop.jpg',
+    poster: 'posters/kpop.jpg',
     aspect: '1 / 1',
     position: '50% 50%',
     url: 'https://www.instagram.com/reel/C9uFj65qUJ-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
@@ -108,7 +108,7 @@ export const HIGHLIGHTS = [
     date: 'April 2025',
     description:
       'Headlined the talent showcase at the university’s largest tech–arts festival.',
-    poster: '/posters/nascon_25.jpg',
+    poster: 'posters/nascon_25.jpg',
     aspect: '9 / 16',
     position: '50% 50%',
     url: 'https://www.instagram.com/reel/DJc108LsOF6/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',

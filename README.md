@@ -51,6 +51,15 @@ All images live in `public/` and are served from the site root:
 - `public/story-bg.jpg` – Our Story background (lazy-loaded).
 - `public/favicon.svg` – site icon.
 
+## Deployment
+
+Published to GitHub Pages from the `gh-pages` branch:
+
+- **Live URL:** https://saber7jan.github.io/JanBroz/
+- **Base path:** `vite.config.js` sets `base: '/JanBroz/'` so assets resolve under the project-site subpath.
+
+Every push to `main` runs the **Deploy to GitHub Pages** workflow (`.github/workflows/deploy.yml`), which builds `dist/` and publishes it to the `gh-pages` branch.
+
 ---
 
 Generated with [Vite](https://vitejs.dev/) and customised for the JanBroz artist profile.

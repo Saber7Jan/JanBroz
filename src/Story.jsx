@@ -38,7 +38,13 @@ export default function Story() {
   return (
     <section className="story section" id="story" aria-labelledby="story-title">
       <div className="story-media" ref={mediaRef} aria-hidden="true">
-        <img className="story-bg" src="/story-bg.jpg" alt="" loading="lazy" decoding="async" />
+        <img
+          className="story-bg"
+          src={`${import.meta.env.BASE_URL}story-bg.jpg`}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
       </div>
       <div className="story-shade" aria-hidden="true" />
 

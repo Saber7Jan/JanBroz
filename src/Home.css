@@ -14,7 +14,9 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: url('/posters/jubilee_2018.jpg') center 32% / cover no-repeat;
+  background-position: center 32%;
+  background-size: cover;
+  background-repeat: no-repeat;
   transform-origin: center;
   animation: kenburns 24s ease-in-out infinite alternate;
   will-change: transform;

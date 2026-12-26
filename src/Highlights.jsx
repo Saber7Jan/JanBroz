@@ -34,7 +34,7 @@ export default function Highlights() {
                 <div className="piece-media" style={{ aspectRatio: item.aspect }}>
                   <img
                     className="piece-img"
-                    src={item.poster}
+                    src={`${import.meta.env.BASE_URL}${item.poster}`}
                     alt={`JanBroz performing at ${item.event}`}
                     loading="lazy"
                     decoding="async"

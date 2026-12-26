@@ -6,7 +6,13 @@ import './Home.css';
 export default function Home() {
   return (
     <section className="hero" id="home" aria-label="Introduction">
-      <div className="hero-bg" aria-hidden="true" />
+      <div
+        className="hero-bg"
+        aria-hidden="true"
+        style={{
+          backgroundImage: `url(${import.meta.env.BASE_URL}posters/jubilee_2018.jpg)`,
+        }}
+      />
 
       <p className="hero-side" aria-hidden="true">
         Twin brothers — {SITE.location}
