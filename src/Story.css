@@ -147,6 +147,23 @@
 }
 
 @media (max-width: 900px) {
+  /* Phones: swap the full-bleed parallax backdrop for a contained image card
+     above the narrative, so the whole photograph reads clearly. */
+  .story-media {
+    position: relative;
+    inset: auto;
+    margin: 0 28px 34px;
+    aspect-ratio: 3 / 2;
+    border-radius: 18px;
+    overflow: hidden;
+    will-change: auto;
+  }
+  .story-bg {
+    filter: none;
+  }
+  .story-shade {
+    display: none;
+  }
   .story-grid {
     grid-template-columns: 1fr;
     gap: 34px;

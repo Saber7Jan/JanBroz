@@ -2,14 +2,28 @@ import { useEffect, useRef } from 'react';
 import { STORY_PARAGRAPHS, STORY_QUOTE } from './data';
 import './Story.css';
 
+const BASE = import.meta.env.BASE_URL;
+
+const STORY_SRCSET = [
+  `${BASE}story-bg-640.jpg 640w`,
+  `${BASE}story-bg-1080.jpg 1080w`,
+  `${BASE}story-bg-1600.jpg 1600w`,
+  `${BASE}story-bg.jpg 2000w`,
+].join(', ');
+
 export default function Story() {
   const mediaRef = useRef(null);
 
-  // Subtle scroll parallax on the backdrop (skipped for reduced motion).
+  // Subtle scroll parallax on the backdrop. Skipped for reduced motion and on
+  // phones, where the backdrop becomes an in-flow image card instead.
   useEffect(() => {
     const media = mediaRef.current;
     if (!media) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (window.matchMedia('(max-width: 900px)').matches) {
+      media.style.transform = '';
+      return undefined;
+    }
 
     let raf = 0;
     const update = () => {
@@ -40,7 +54,11 @@ export default function Story() {
       <div className="story-media" ref={mediaRef} aria-hidden="true">
         <img
           className="story-bg"
-          src={`${import.meta.env.BASE_URL}story-bg.jpg`}
+          src={`${BASE}story-bg.jpg`}
+          srcSet={STORY_SRCSET}
+          sizes="(max-width: 900px) calc(100vw - 56px), 100vw"
+          width="2000"
+          height="1333"
           alt=""
           loading="lazy"
           decoding="async"

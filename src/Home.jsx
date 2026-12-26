@@ -3,16 +3,41 @@ import SocialLinks from './SocialLinks';
 import { SITE } from './data';
 import './Home.css';
 
+const BASE = import.meta.env.BASE_URL;
+
+// Art-directed hero: an upright 9:16 crop for portrait screens and the full
+// landscape poster for wide ones. Width descriptors let the browser fetch the
+// smallest file that still covers the viewport.
+const HERO_PORTRAIT_SRCSET = [
+  `${BASE}posters/jubilee_2018-portrait-540.jpg 540w`,
+  `${BASE}posters/jubilee_2018-portrait-720.jpg 720w`,
+  `${BASE}posters/jubilee_2018-portrait-825.jpg 825w`,
+  `${BASE}posters/jubilee_2018-portrait-1080.jpg 1080w`,
+].join(', ');
+
+const HERO_LANDSCAPE_SRCSET = [
+  `${BASE}posters/jubilee_2018-640.jpg 640w`,
+  `${BASE}posters/jubilee_2018-1080.jpg 1080w`,
+  `${BASE}posters/jubilee_2018-1600.jpg 1600w`,
+  `${BASE}posters/jubilee_2018.jpg 2200w`,
+].join(', ');
+
 export default function Home() {
   return (
     <section className="hero" id="home" aria-label="Introduction">
-      <div
-        className="hero-bg"
-        aria-hidden="true"
-        style={{
-          backgroundImage: `url(${import.meta.env.BASE_URL}posters/jubilee_2018.jpg)`,
-        }}
-      />
+      <picture className="hero-bg" aria-hidden="true">
+        <source media="(orientation: portrait)" srcSet={HERO_PORTRAIT_SRCSET} sizes="100vw" />
+        <img
+          src={`${BASE}posters/jubilee_2018.jpg`}
+          srcSet={HERO_LANDSCAPE_SRCSET}
+          sizes="100vw"
+          width="2200"
+          height="1467"
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
 
       <p className="hero-side" aria-hidden="true">
         Twin brothers — {SITE.location}
