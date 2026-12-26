@@ -28,10 +28,20 @@
   will-change: transform;
 }
 
-/* Portrait art-direction is subject-centred, so keep it centred on upright screens */
+/* Upright screens: the 4:5 phone crop is drawn as a top band instead of a
+   full-height cover, so a wider slice of the scene fits a tall phone (the
+   bottom edge fades into the hero background). */
 @media (orientation: portrait) {
+  .hero-bg {
+    inset: 0 0 auto 0;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
   .hero-bg img {
-    object-position: center;
+    object-position: center top;
+    transform-origin: center top;
+    -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 66%, transparent 100%);
   }
 }
 

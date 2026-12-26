@@ -5,14 +5,14 @@ import './Home.css';
 
 const BASE = import.meta.env.BASE_URL;
 
-// Art-directed hero: an upright 9:16 crop for portrait screens and the full
-// landscape poster for wide ones. Width descriptors let the browser fetch the
-// smallest file that still covers the viewport.
+// Art-directed hero: a 4:5 phone crop for upright screens (drawn as a top band
+// in Home.css) and the full landscape poster for wide ones. Width descriptors
+// let the browser fetch the smallest file that still covers the viewport.
 const HERO_PORTRAIT_SRCSET = [
   `${BASE}posters/jubilee_2018-portrait-540.jpg 540w`,
   `${BASE}posters/jubilee_2018-portrait-720.jpg 720w`,
-  `${BASE}posters/jubilee_2018-portrait-825.jpg 825w`,
-  `${BASE}posters/jubilee_2018-portrait-1080.jpg 1080w`,
+  `${BASE}posters/jubilee_2018-portrait-960.jpg 960w`,
+  `${BASE}posters/jubilee_2018-portrait-1174.jpg 1174w`,
 ].join(', ');
 
 const HERO_LANDSCAPE_SRCSET = [
