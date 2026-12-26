@@ -1,63 +1,94 @@
-
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { FiMenu, FiX } from 'react-icons/fi';
+import SocialLinks from './SocialLinks';
+import { NAV_SECTIONS, SITE } from './data';
 import './Navbar.css';
-import { FaInstagram, FaFacebookF, FaYoutube } from 'react-icons/fa';
 
-const sections = [
-  { id: 'home', label: 'Home' },
-  { id: 'story', label: 'Our Story' },
-  { id: 'highlights', label: 'Highlights' },
-];
+export default function Navbar({ activeSection }) {
+  const [open, setOpen] = useState(false);
 
-const Navbar = () => {
-  const [active, setActive] = useState('home');
-
+  // Close the mobile drawer if the viewport grows to desktop width.
   useEffect(() => {
-    const handleScroll = () => {
-      let current = 'home';
-      for (const section of sections) {
-        const el = document.getElementById(section.id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 80) {
-            current = section.id;
-          }
-        }
-      }
-      setActive(current);
+    const onResize = () => {
+      if (window.innerWidth > 860) setOpen(false);
     };
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  // Prevent background scrolling while the mobile drawer is open.
+  useEffect(() => {
+    document.body.classList.toggle('menu-open', open);
+    return () => document.body.classList.remove('menu-open');
+  }, [open]);
+
+  const close = () => setOpen(false);
+
   return (
-    <header className="navbar">
-      <div className="logo">JanBroz</div>
-      <nav>
-        {sections.map((section) => (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            className={active === section.id ? 'active' : ''}
+    <header className={`navbar${open ? ' is-open' : ''}`}>
+      <div className="navbar-inner">
+        <a href="#home" className="navbar-logo" onClick={close} aria-label={`${SITE.name} — back to top`}>
+          <span className="navbar-logo-mark" aria-hidden="true">
+            JB
+          </span>
+          <span className="navbar-logo-text">{SITE.name}</span>
+        </a>
+
+        <nav className="navbar-nav" aria-label="Primary">
+          {NAV_SECTIONS.map((section) => {
+            const active = activeSection === section.id;
+            return (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                className={active ? 'is-active' : ''}
+                aria-current={active ? 'true' : undefined}
+              >
+                {section.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="navbar-actions">
+          <SocialLinks className="navbar-social" />
+          <button
+            type="button"
+            className="navbar-toggle"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
           >
-            {section.label}
-          </a>
-        ))}
-      </nav>
-      <div className="navbar-social">
-        <a href="https://www.instagram.com/janbroz78?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <FaInstagram />
-        </a>
-        <a href="https://www.facebook.com/share/1EbquWsY9g/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-          <FaFacebookF />
-        </a>
-        <a href="https://www.youtube.com/@janbroz5808" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-          <FaYoutube />
-        </a>
+            {open ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        className="navbar-drawer"
+        aria-hidden={!open}
+        aria-label="Mobile navigation"
+      >
+        <nav aria-label="Mobile">
+          {NAV_SECTIONS.map((section) => {
+            const active = activeSection === section.id;
+            return (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                className={active ? 'is-active' : ''}
+                aria-current={active ? 'true' : undefined}
+                onClick={close}
+              >
+                {section.label}
+              </a>
+            );
+          })}
+        </nav>
+        <SocialLinks className="navbar-drawer-social" showLabels />
       </div>
     </header>
   );
-};
-
-export default Navbar;
+}

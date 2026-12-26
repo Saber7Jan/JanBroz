@@ -1,34 +1,48 @@
-import React from 'react';
+import { FiArrowUpRight } from 'react-icons/fi';
+import SocialLinks from './SocialLinks';
+import { SITE } from './data';
 import './Home.css';
 
+export default function Home() {
+  return (
+    <section className="hero" id="home" aria-label="Introduction">
+      <div className="hero-bg" aria-hidden="true" />
 
+      <p className="hero-side" aria-hidden="true">
+        Twin brothers — {SITE.location}
+      </p>
 
-const socialLinks = [
-  { href: 'https://www.instagram.com/janbroz78?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==', icon: <i className="fab fa-instagram" aria-label="Instagram" /> },
-  { href: 'https://www.facebook.com/share/1EbquWsY9g/', icon: <i className="fab fa-facebook-f" aria-label="Facebook" /> },
-  { href: 'https://www.youtube.com/@janbroz5808', icon: <i className="fab fa-youtube" aria-label="YouTube" /> },
-  { href: 'https://tiktok.com/', icon: <i className="fab fa-tiktok" aria-label="TikTok" /> },
-];
-
-const Home = () => (
-  <section className="home-hero" id="home">
-    <div className="home-overlay">
-      <div className="home-content home-content-centered">
-        <h1 className="home-title">JanBroz</h1>
-        <h2 className="home-subtitle">Dance. Culture. Innovation.</h2>
-        <p className="home-script">
-          Twin brothers from Hunza, blending tradition and modernity through dance. From village gatherings to international stages, our journey is a celebration of rhythm, identity, and creativity.
+      <div className="hero-content">
+        <p className="hero-eyebrow">
+          <span className="hero-eyebrow-dot" aria-hidden="true" />
+          Dance · Culture · Innovation
         </p>
-        <div className="home-social-row">
-          {socialLinks.map((link, idx) => (
-            <a key={idx} href={link.href} target="_blank" rel="noopener noreferrer" className="home-social-link">
-              {link.icon}
-            </a>
-          ))}
+        <h1 className="hero-title">{SITE.name}</h1>
+        <p className="hero-tagline">{SITE.tagline}</p>
+        <p className="hero-lede">
+          Twin brothers from the valleys of Hunza, blending traditional folk, freestyle and K-pop —
+          from village gatherings to international stages.
+        </p>
+
+        <div className="hero-actions">
+          <a href="#highlights" className="btn btn-primary">
+            Watch the highlights
+            <FiArrowUpRight aria-hidden="true" />
+          </a>
+          <a href="#story" className="btn btn-ghost">
+            Our story
+          </a>
+        </div>
+
+        <div className="hero-social">
+          <SocialLinks className="hero-social-links" />
         </div>
       </div>
-    </div>
-  </section>
-);
 
-export default Home;
+      <a className="hero-scroll" href="#highlights" aria-label="Scroll to highlights">
+        <span className="hero-scroll-label">Scroll</span>
+        <span className="hero-scroll-line" aria-hidden="true" />
+      </a>
+    </section>
+  );
+}

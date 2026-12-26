@@ -1,22 +1,20 @@
-import React from 'react';
-import { FaInstagram, FaFacebookF, FaYoutube } from 'react-icons/fa';
+import SocialLinks from './SocialLinks';
+import { SITE } from './data';
 import './Footer.css';
 
-const Footer = () => (
-  <footer className="site-footer">
-    <div className="footer-social">
-      <span className="footer-label">Follow Us</span>
-      <a href="https://www.instagram.com/janbroz78?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-        <FaInstagram />
-      </a>
-      <a href="https://www.facebook.com/share/1EbquWsY9g/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-        <FaFacebookF />
-      </a>
-      <a href="https://www.youtube.com/@janbroz5808" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-        <FaYoutube />
-      </a>
-    </div>
-  </footer>
-);
+export default function Footer() {
+  const year = new Date().getFullYear();
 
-export default Footer;
+  return (
+    <footer className="footer">
+      <div className="container footer-inner">
+        <div className="footer-brand">
+          <span className="footer-logo">{SITE.name}</span>
+          <p className="footer-tagline">{SITE.tagline}</p>
+        </div>
+        <SocialLinks className="footer-social" />
+        <p className="footer-copy">&copy; {year} JanBroz · From Hunza, with rhythm.</p>
+      </div>
+    </footer>
+  );
+}

@@ -22,8 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-# Video files (prevent large files from being tracked by git)
-Home_Page_Reel.mp4
-public/Home_Page_Reel.mp4
-Story_Reel.mp4
-public/Story_Reel.mp4
+# Video files — keep large media out of git
+*.mp4
+*.mov

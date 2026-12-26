@@ -1,37 +1,56 @@
 # JanBroz – Artist Profile Website
 
-A dynamic React website for JanBroz, twin dancers from Hunza, blending tradition and modernity through dance. Built with Vite for speed and modern development.
+A fast, accessible React portfolio for **JanBroz**, twin dancers from Hunza blending tradition and modernity through dance. Built with Vite.
 
 ## Features
-- **About/Our Story:** Learn about the journey and inspiration behind JanBroz.
-- **Performance Highlights Dashboard:** Dynamic, easy-to-update list of major performances and achievements.
-- **Responsive Design:** Looks great on all devices.
-- **Modern Stack:** React, Vite, and React Router for fast navigation.
+- **Hero** with tagline, calls to action and social links.
+- **Performance Highlights** – a responsive grid of six events, each linking to the full video or feature article.
+- **Our Story** – the brothers' journey from Hunza to international stages.
+- **Collaborate & Footer** – ways to work with JanBroz and follow along.
+- **Mobile navigation** drawer and active-section nav highlighting.
+- **Performance-minded** – lightweight poster thumbnails, lazy-loaded images, no video downloads, CSS-only animations, and `prefers-reduced-motion` support.
 
 ## Getting Started
 
-1. **Install dependencies:**
-   ```sh
-   npm install
-   ```
-2. **Start the development server:**
-   ```sh
-   npm run dev
-   ```
-3. **Open your browser:**
-   Visit [http://localhost:5173](http://localhost:5173) to view the site.
+```sh
+npm install
+npm run dev      # start dev server (http://localhost:5173)
+npm run build    # production build into dist/
+npm run preview  # preview the production build
+npm run lint     # run ESLint
+```
 
 ## Project Structure
-- `src/Navbar.jsx` – Navigation bar
-- `src/Home.jsx` – Home/Intro section
-- `src/About.jsx` – Story/About section
-- `src/Dashboard.jsx` – Performance highlights dashboard
-- `src/App.jsx` – Main app with routing
 
-## Customizing Highlights
-To update the performance highlights, edit the `highlights` array in `src/Dashboard.jsx`.
+| File | Purpose |
+| --- | --- |
+| `src/data.js` | Single source of truth: site copy, social links, highlights and story text. |
+| `src/App.jsx` | Page shell – composes sections and drives scroll-reveal + active nav state. |
+| `src/Navbar.jsx` | Fixed navbar with active-section highlight and mobile drawer. |
+| `src/Home.jsx` | Hero section. |
+| `src/Highlights.jsx` | Performance highlights grid. |
+| `src/Story.jsx` | Our Story section. |
+| `src/Collaborate.jsx` | Collaboration / follow call to action. |
+| `src/Footer.jsx` | Site footer. |
+| `src/SocialLinks.jsx` | Shared social icon links. |
+| `src/index.css` | Design tokens, base styles and shared utilities. |
+
+Each component has a matching `.css` file for section-specific styling.
+
+## Customising Content
+
+- **Highlights:** edit the `HIGHLIGHTS` array in `src/data.js` (event, date, description, `poster`, link `url`, `cta`). Add new thumbnails to `public/posters/`.
+- **Social links:** edit `SOCIALS` in `src/data.js`.
+- **Story text:** edit `STORY_PARAGRAPHS` in `src/data.js`.
+- **Colours / typography:** edit the CSS custom properties at the top of `src/index.css`.
+
+## Assets
+
+All images live in `public/` and are served from the site root:
+- `public/posters/*.jpg` – highlight card thumbnails (also used as the hero backdrop).
+- `public/story-bg.jpg` – Our Story background (lazy-loaded).
+- `public/favicon.svg` – site icon.
 
 ---
 
-This project was generated with [Vite](https://vitejs.dev/) and customized for the JanBroz artist profile.
-// hello world
+Generated with [Vite](https://vitejs.dev/) and customised for the JanBroz artist profile.

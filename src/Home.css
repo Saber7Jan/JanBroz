@@ -1,130 +1,221 @@
-/* Targets & Collaborators social footer */
-.targets-footer {
-  width: 100vw;
-  background: transparent;
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 2.5rem 0 1.5rem 0;
-  margin-top: 2.5rem;
+.hero {
   position: relative;
-  z-index: 10;
-}
-.targets-follow-label {
-  font-size: 1.7rem;
-  font-weight: 700;
-  color: #ffb347;
-  margin-bottom: 1.3rem;
-  letter-spacing: 1px;
-}
-.targets-social-row {
   display: flex;
   align-items: center;
-  gap: 2.7rem;
-}
-.targets-social-link {
-  color: #fff;
-  font-size: 2.8rem;
-  opacity: 0.92;
-  transition: color 0.18s, opacity 0.18s, transform 0.18s;
-  display: flex;
-  align-items: center;
-}
-.targets-social-link:hover {
-  color: #ffb347;
-  opacity: 1;
-  transform: scale(1.18);
-}
-
-.home-hero {
-  position: relative;
-  width: 100vw;
   min-height: 100vh;
-  height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--nav-height) + 40px) 0 90px;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-  flex: 1;
+  isolation: isolate;
 }
-.home-bg-video {
+
+/* Slow Ken Burns drift on the hero backdrop */
+.hero-bg {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  object-fit: cover;
+  inset: 0;
+  z-index: 0;
+  background: url('/posters/jubilee_2018.jpg') center 32% / cover no-repeat;
+  transform-origin: center;
+  animation: kenburns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1.16);
+  }
+}
+
+/* Legibility scrim + warm glow */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   z-index: 1;
+  background:
+    radial-gradient(120% 90% at 12% 18%, rgba(232, 179, 119, 0.12), transparent 55%),
+    linear-gradient(
+      90deg,
+      rgba(8, 7, 11, 0.95) 0%,
+      rgba(8, 7, 11, 0.74) 30%,
+      rgba(8, 7, 11, 0.3) 62%,
+      rgba(8, 7, 11, 0.58) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 7, 11, 0.6) 0%,
+      transparent 24%,
+      transparent 60%,
+      rgba(8, 7, 11, 0.96) 100%
+    );
+  pointer-events: none;
 }
-.home-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0,0,0,0.45);
+
+.hero-content {
+  position: relative;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.home-content {
-  color: #fff;
-  text-align: center;
-  max-width: 700px;
+  width: 100%;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
-  background: rgba(0,0,0,0.25);
-  border-radius: 18px;
-  box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+  padding: 0 28px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 26px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(232, 179, 119, 0.16);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3.2rem, 15vw, 11rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #ffffff 20%, var(--accent) 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-tagline {
+  margin: 24px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.hero-lede {
+  max-width: 540px;
+  margin: 22px 0 34px;
+  font-size: 1.06rem;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-social {
+  margin-top: 40px;
+}
+
+/* Vertical corner label */
+.hero-side {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  z-index: 2;
+  margin: 0;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+/* Scroll cue */
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 12px;
+  transform: translateX(-50%);
+  text-decoration: none;
 }
 
-.home-content-centered {
-  justify-content: center;
+.hero-scroll-label {
+  font-size: 0.64rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted-2);
 }
 
-.home-social-row {
-  display: flex;
-  gap: 1.5rem;
-  margin-top: 1.7rem;
-  justify-content: center;
+.hero-scroll-line {
+  position: relative;
+  width: 1px;
+  height: 62px;
+  overflow: hidden;
+  background: linear-gradient(var(--border-strong), transparent);
 }
 
-.home-social-link {
-  color: #fff;
-  font-size: 2.1rem;
-  opacity: 0.85;
-  transition: color 0.18s, opacity 0.18s;
+.hero-scroll-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -30%;
+  width: 1px;
+  height: 30%;
+  background: var(--accent);
+  animation: scrollLine 2.2s ease-in-out infinite;
 }
-.home-social-link:hover {
-  color: #ffb347;
-  opacity: 1;
+
+@keyframes scrollLine {
+  0% {
+    top: -30%;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
 }
-.home-title {
-  font-size: 3rem;
-  font-weight: bold;
-  letter-spacing: 3px;
-  margin-bottom: 1rem;
+
+@media (max-width: 1100px) {
+  .hero-side {
+    display: none;
+  }
 }
-.home-subtitle {
-  font-size: 1.5rem;
-  color: #ffb347;
-  margin-bottom: 1.5rem;
+
+@media (max-width: 620px) {
+  .hero {
+    padding-bottom: 110px;
+  }
+  .hero-content {
+    padding: 0 22px;
+  }
+  .hero-scroll {
+    display: none;
+  }
 }
-.home-script {
-  font-size: 1.2rem;
-  line-height: 1.7;
-  color: #fff;
-}
-@media (max-width: 600px) {
-  .home-title { font-size: 2rem; }
-  .home-subtitle { font-size: 1.1rem; }
-  .home-content { padding: 1.2rem 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg {
+    animation: none;
+    transform: scale(1.04);
+  }
+  .hero-scroll-line::after {
+    animation: none;
+    top: 35%;
+  }
 }
